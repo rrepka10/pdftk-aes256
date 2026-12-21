@@ -1,0 +1,8 @@
+{
+  "name": "pdftk",
+  "version-string": "2.10",
+  "description": "pdftk, the PDF Toolkit, ported to QPDF (command-line only)",
+  "dependencies": [
+    "qpdf"
+  ]
+}
