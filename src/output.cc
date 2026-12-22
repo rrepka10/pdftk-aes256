@@ -877,10 +877,24 @@ TK_Session::create_output()
 	// pdftk-java do. Otherwise, under AES-256 an empty owner password
 	// would open the PDF with no password at all, and the permissions
 	// would mean nothing.
+	//
+	// The exception: a user password with every permission allowed. Nothing
+	// is left to restrict, so the user password also serves as the owner
+	// password (as the PDF spec has it for the older methods). This matters
+	// because page extraction and template pages have no permission bit;
+	// Acrobat allows them only with owner access.
 	if( output_encrypted() && owner_pw.empty() ) {
-		unsigned char random_bytes[16];
-		QUtil::initializeWithRandomBytes( random_bytes, sizeof(random_bytes) );
-		owner_pw= QUtil::hex_encode( string( (const char*)random_bytes, sizeof(random_bytes) ) );
+		using namespace perm;
+		const int all_perms= AllowPrinting | AllowModifyContents | AllowCopy |
+			AllowModifyAnnotations | AllowFillIn | AllowScreenReaders | AllowAssembly;
+		if( !user_pw.empty() && ( m_output_user_perms & all_perms )== all_perms ) {
+			owner_pw= user_pw;
+		}
+		else {
+			unsigned char random_bytes[16];
+			QUtil::initializeWithRandomBytes( random_bytes, sizeof(random_bytes) );
+			owner_pw= QUtil::hex_encode( string( (const char*)random_bytes, sizeof(random_bytes) ) );
+		}
 	}
 
 	// AES-256 (revision 6) passwords are UTF-8; the older security handlers
