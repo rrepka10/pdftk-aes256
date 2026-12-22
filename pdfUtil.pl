@@ -7,7 +7,7 @@ use strict;
 use Getopt::Long;
 
 # PDF tool kit binary location - change for your installation 
-my($pdftk) = "c:\\Program Files (x86)\\richsoftware\\pdftk.exe";
+my($pdftk) = "pdftk.exe";
 
 # General variables
 my($i, $cmd, $rc, @data);
