@@ -42,12 +42,13 @@ Requires Visual Studio 2026 (Desktop development with C++) and
 [vcpkg](https://github.com/microsoft/vcpkg). vcpkg builds QPDF (with zlib and
 libjpeg) statically from `vcpkg.json` on the first configure.
 
-From a Developer Command Prompt for VS 2026:
+From a Developer Command Prompt for VS 2026 or CMD shell:
 
 ```
 git clone https://github.com/microsoft/vcpkg
 vcpkg\bootstrap-vcpkg.bat
 set VCPKG_ROOT=%CD%\vcpkg
+cd pdftk-aes256
 cmake --preset vs2026-x64
 cmake --build --preset release
 ```
