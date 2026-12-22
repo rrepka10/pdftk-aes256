@@ -66,6 +66,12 @@ the original Windows build. Use `build\pdftk.slnx` to open the project in the ID
 * `src/help.inc` — the `--help` text, generated from 2.02's `describe_full()`
   by `tools/make_help.py`, with the new encryption options added.
 
+  
+## Sample Command line utility
+
+The sample Strawberry Perl "pdfutil.pl" is provided for testing purposes.  See pedutil.pl -h for details.  
+You may need to edit the "$pdftk" variable to set your binary toolkit location. 
+
 ## License
 
 pdftk is GPL version 2 or later (see `LICENSE-pdftk-2.02-GPLv2.txt`). QPDF is
